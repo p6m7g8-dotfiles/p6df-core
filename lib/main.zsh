@@ -41,7 +41,7 @@ p6df::core::main::init() {
 ######################################################################
 p6df::core::main::self::init() {
 
-	# boostrap
+	# bootstrap
 	. $P6_DFZ_LIB_DIR/file.zsh
 
 	if ! test -d /tmp/p6; then

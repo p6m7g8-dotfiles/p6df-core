@@ -1,6 +1,29 @@
 {
     "cSpell.words": [
+        "appdir",
+        "cdpath",
+        "compinit",
+        "fmts",
+        "fontdir",
+        "formuli",
+        "fpath",
+        "hbbr",
+        "hbcr",
+        "INFOPATH",
+        "livecheck",
+        "ncpu",
+        "neato",
+        "PYTHONPATH",
+        "reco",
         "relaux",
-        "relpath"
+        "relpath",
+        "shortcircuit",
+        "subshells",
+        "testdir",
+        "testmod",
+        "unsetopt",
+        "watchlist",
+        "ZDOTDIR",
+        "zmodload"
     ]
 }
