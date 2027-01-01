@@ -17,7 +17,7 @@ p6df::core::env::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local env_func=$repo[env_init]
+  local env_func=${repo[env_init]}
   unset repo
 
   if type -f "$env_func" >/dev/null 2>&1; then

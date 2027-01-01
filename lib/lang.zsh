@@ -15,7 +15,7 @@ p6df::core::langmgr::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local langmgr_func=$repo[langmgr_init]
+  local langmgr_func=${repo[langmgr_init]}
   unset repo
 
   if type -f "$langmgr_func" >/dev/null 2>&1; then

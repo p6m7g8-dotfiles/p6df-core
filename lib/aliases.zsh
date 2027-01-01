@@ -37,7 +37,7 @@ p6df::core::aliases::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local alias_func=$repo[alias]
+  local alias_func=${repo[alias]}
   unset repo
 
   if type -f "$alias_func" >/dev/null 2>&1; then

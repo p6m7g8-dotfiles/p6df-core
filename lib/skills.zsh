@@ -15,7 +15,7 @@ p6df::core::skills::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local skills_func=$repo[skills_init]
+  local skills_func=${repo[skills_init]}
   unset repo
 
   if type -f "$skills_func" >/dev/null 2>&1; then
