@@ -78,7 +78,7 @@ p6df::core::path::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local path_func=$repo[path_init]
+  local path_func=${repo[path_init]}
   unset repo
 
   if type -f "$path_func" >/dev/null 2>&1; then
@@ -128,7 +128,7 @@ p6df::core::cdpath::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local cdpath_func=$repo[cdpath_init]
+  local cdpath_func=${repo[cdpath_init]}
   unset repo
 
   if type -f "$cdpath_func" >/dev/null 2>&1; then
@@ -155,7 +155,7 @@ p6df::core::fpath::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local fpath_func=$repo[fpath_init]
+  local fpath_func=${repo[fpath_init]}
   unset repo
 
   if type -f "$fpath_func" >/dev/null 2>&1; then

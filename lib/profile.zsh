@@ -22,7 +22,7 @@ p6df::core::profile::secret::label() {
   var_name="${var_name:u}"       # uppercase
 
   case "$var_name" in
-    *_TOKEN*|*_SECRET*|*_PASSWORD*|*_PASSWD*|*_PASS|*_API_KEY*|*_AUTH_TOKEN*|*_BEARER*|*_PRIVATE_KEY*|*_ACCESS_KEY*)
+    *_TOKEN*|*_SECRET*|*_PASSWORD*|*_PASSWD*|*_PASS|*_API_KEY*|*_BEARER*|*_PRIVATE_KEY*|*_ACCESS_KEY*)
       p6_return_str "$var_name" ;;
     *_SDK*)
       p6_return_str "[sdk]" ;;
@@ -89,7 +89,7 @@ p6df::core::profile::module::mod() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local profile_mod_func=$repo[profile_mod]
+  local profile_mod_func=${repo[profile_mod]}
   unset repo
 
   local label
@@ -163,7 +163,7 @@ p6df::core::profile::module::on() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local profile_on_func=$repo[profile_on]
+  local profile_on_func=${repo[profile_on]}
   unset repo
 
   if type -f "$profile_on_func" >/dev/null 2>&1; then
@@ -215,7 +215,7 @@ p6df::core::profile::module::off() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local profile_off_func=$repo[profile_off]
+  local profile_off_func=${repo[profile_off]}
   unset repo
 
   if type -f "$profile_off_func" >/dev/null 2>&1; then

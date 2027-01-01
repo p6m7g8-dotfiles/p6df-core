@@ -172,14 +172,14 @@ p6df::core::prompt::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local prompt_init_func=$repo[prompt_init]
-  local prompt_lang_func=$repo[prompt_lang]
-  local prompt_runtime_func=$repo[prompt_runtime]
-  local prompt_context_func=$repo[prompt_context]
-  local prompt_system_func=$repo[prompt_system]
-  local prompt_env_func=$repo[prompt_env]
-  local profile_mod_func=$repo[profile_mod]
-  local prompt_mod_bottom_func=$repo[prompt_mod_bottom]
+  local prompt_init_func=${repo[prompt_init]}
+  local prompt_lang_func=${repo[prompt_lang]}
+  local prompt_runtime_func=${repo[prompt_runtime]}
+  local prompt_context_func=${repo[prompt_context]}
+  local prompt_system_func=${repo[prompt_system]}
+  local prompt_env_func=${repo[prompt_env]}
+  local profile_mod_func=${repo[profile_mod]}
+  local prompt_mod_bottom_func=${repo[prompt_mod_bottom]}
   unset repo
 
   if type -f "$prompt_init_func" >/dev/null 2>&1; then

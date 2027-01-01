@@ -363,7 +363,7 @@ p6df::core::internal::recurse::deps::each() {
     shift 2
 
     local dep
-    for dep in $ModuleDeps[@]; do
+    for dep in ${ModuleDeps[@]}; do
         p6df::core::internal::debug "DEP: p6df::core::internal::recurse[dep]($dep, $dir, $callback)"
         p6df::core::internal::recurse "$dep" "$dir" "$callback" "$@"
     done
@@ -401,13 +401,13 @@ p6df::core::internal::recurse() {
     # load
     # %repo
     p6df::core::module::parse "$module" "$dir"
-    if p6_string_blank "$repo[no_load]"; then
-      p6_file_load "$P6_DFZ_SRC_DIR/$repo[load_path]"
+    if p6_string_blank "${repo[no_load]}"; then
+      p6_file_load "$P6_DFZ_SRC_DIR/${repo[load_path]}"
     fi
-    local main_repo=$repo[repo]
-    local main_org=$repo[org]
+    local main_repo=${repo[repo]}
+    local main_org=${repo[org]}
     local main_module="$main_org/$main_repo"
-    local main_prefix=$repo[prefix]
+    local main_prefix=${repo[prefix]}
     unset repo
 
     # deps

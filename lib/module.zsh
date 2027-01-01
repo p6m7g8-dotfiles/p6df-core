@@ -442,47 +442,47 @@ p6df::core::module::parse() {
   repo[proto]=https                        # protocol
   repo[host]=github.com                      # XXX:
   repo[org]=${module%%/*}                    # (org)/repo
-  repo[path]=$repo[org]/$repo[repo]          # (org/repo)
+  repo[path]=${repo[org]}/${repo[repo]}          # (org/repo)
   repo[version]=master
 
   repo[module]=${repo[repo]##p6df-}                   # p6df-(repo)
 #  repo[module]=${repo[module]##p6}                   # p6(repo)
-  repo[prefix]=p6df::modules::$repo[module]           # p6df::modules::(repo) without p6df-
-  repo[prompt_mod_bottom]=$repo[prefix]::prompt::mod::bottom # prompt mod bottom function
-  repo[prompt_runtime]=$repo[prefix]::prompt::runtime  # prompt runtime function
-  repo[prompt_context]=$repo[prefix]::prompt::context  # prompt context function
-  repo[prompt_system]=$repo[prefix]::prompt::system    # prompt system function
-  repo[prompt_env]=$repo[prefix]::prompt::env         # prompt env function
-  repo[prompt_lang]=$repo[prefix]::prompt::lang       # prompt lang function
-  repo[env_init]=$repo[prefix]::env::init              # env function
-  repo[alias]=$repo[prefix]::aliases::init            # alias function
-  repo[skills_init]=$repo[prefix]::skills::init       # skills function
-  repo[path_init]=$repo[prefix]::path::init           # path function
-  repo[cdpath_init]=$repo[prefix]::cdpath::init       # cdpath function
-  repo[fpath_init]=$repo[prefix]::fpath::init         # fpath function
-  repo[completion]=$repo[prefix]::completions::init   # completion function
-  repo[langmgr_init]=$repo[prefix]::langmgr::init     # langmgr function
-  repo[prompt_init]=$repo[prefix]::prompt::init        # prompt init function
-  repo[profile_on]=$repo[prefix]::profile::on          # profile on function
-  repo[profile_off]=$repo[prefix]::profile::off        # profile off function
-  repo[profile_mod]=$repo[prefix]::profile::mod        # profile mod function
+  repo[prefix]=p6df::modules::${repo[module]}           # p6df::modules::(repo) without p6df-
+  repo[prompt_mod_bottom]=${repo[prefix]}::prompt::mod::bottom # prompt mod bottom function
+  repo[prompt_runtime]=${repo[prefix]}::prompt::runtime  # prompt runtime function
+  repo[prompt_context]=${repo[prefix]}::prompt::context  # prompt context function
+  repo[prompt_system]=${repo[prefix]}::prompt::system    # prompt system function
+  repo[prompt_env]=${repo[prefix]}::prompt::env         # prompt env function
+  repo[prompt_lang]=${repo[prefix]}::prompt::lang       # prompt lang function
+  repo[env_init]=${repo[prefix]}::env::init              # env function
+  repo[alias]=${repo[prefix]}::aliases::init            # alias function
+  repo[skills_init]=${repo[prefix]}::skills::init       # skills function
+  repo[path_init]=${repo[prefix]}::path::init           # path function
+  repo[cdpath_init]=${repo[prefix]}::cdpath::init       # cdpath function
+  repo[fpath_init]=${repo[prefix]}::fpath::init         # fpath function
+  repo[completion]=${repo[prefix]}::completions::init   # completion function
+  repo[langmgr_init]=${repo[prefix]}::langmgr::init     # langmgr function
+  repo[prompt_init]=${repo[prefix]}::prompt::init        # prompt init function
+  repo[profile_on]=${repo[prefix]}::profile::on          # profile on function
+  repo[profile_off]=${repo[prefix]}::profile::off        # profile off function
+  repo[profile_mod]=${repo[prefix]}::profile::mod        # profile mod function
 
   repo[sub]=${module##*:}                    # subdir file path : sep
   repo[plugin]=${repo[sub]##*/}              # subdir plugin up to first /
 
   if p6_string_match_regex "${repo[repo]}" '^p6-'; then
-    repo[load_path]=$repo[path]/$repo[repo].zsh
+    repo[load_path]=${repo[path]}/${repo[repo]}.zsh
     repo[load_path]="${repo[load_path]/-plugin.zsh/.plugin.zsh}"
   elif p6_string_match_regex "${repo[repo]}" '^p6'; then
-    repo[load_path]=$repo[path]/init.zsh
+    repo[load_path]=${repo[path]}/init.zsh
   elif p6_string_eq "${repo[org]}" "ohmyzsh"; then
       if p6_string_match_regex "${repo[sub]}" 'lib'; then
-        repo[load_path]=$repo[path]/$repo[sub].zsh
+        repo[load_path]=${repo[path]}/${repo[sub]}.zsh
       else
-        repo[load_path]=$repo[path]/$repo[sub]/$repo[plugin].plugin.zsh
+        repo[load_path]=${repo[path]}/${repo[sub]}/${repo[plugin]}.plugin.zsh
       fi
   elif p6_string_match_regex "${repo[repo]}" 'zsh'; then
-	  repo[load_path]=$repo[path]/$repo[plugin].plugin.zsh
+	  repo[load_path]=${repo[path]}/${repo[plugin]}.plugin.zsh
   else
       repo[no_load]=1
   fi
@@ -533,7 +533,7 @@ p6df::core::bootstrap::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local module_dir="$P6_DFZ_SRC_DIR/$repo[path]"
+  local module_dir="$P6_DFZ_SRC_DIR/${repo[path]}"
   unset repo
 
   if [[ -d "$module_dir/lib" ]]; then

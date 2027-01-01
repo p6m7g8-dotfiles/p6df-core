@@ -17,7 +17,7 @@ p6df::core::completions::module::init() {
 
   # %repo
   p6df::core::module::parse "$module"
-  local completions_func=$repo[completion]
+  local completions_func=${repo[completion]}
   unset repo
 
   if type -f "$completions_func" >/dev/null 2>&1; then
